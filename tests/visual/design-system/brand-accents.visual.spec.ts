@@ -8,6 +8,7 @@ const generics = JSON.parse(readFileSync("docs/brand-accents/GENERICOS.json", "u
 const clients = ["custom2178", "custom2156", "custom2140", "custom2133", "custom2170", "custom2162", "custom2157"];
 const pairs = JSON.parse(readFileSync("docs/brand-accents/PAIRS.json", "utf8")).pairs;
 const highDarkPolicy = JSON.parse(readFileSync("docs/high-contrast-dark/policy.json", "utf8")).tokens as Record<string, string>;
+const portalApproved = JSON.parse(readFileSync("docs/illustrations/portal-approved-overrides.json", "utf8")).overrides;
 const normalize = (value: string) => value.replace(/\s/g, "");
 const colors = (page: Page): Promise<Record<string, string>> => page.locator('.brand-example-charts .apexcharts-line-series .apexcharts-series[seriesName]').evaluateAll(nodes => Object.fromEntries(nodes.map(node => [node.getAttribute("seriesName"), getComputedStyle(node.querySelector(".apexcharts-line")!).stroke])));
 async function mode(page: Page, theme: string, value: string) {
@@ -36,6 +37,10 @@ for (const theme of [...clients, ...generics]) test(`${theme}: brand details, st
     });
     for (const pair of pairs.filter((row: { theme: string; mode: string }) => row.theme === theme && row.mode === value)) {
       const expected = applyApprovedPalettes(Object.fromEntries([["", "reference"], ["-soft", "soft"], ["-content", "content"], ["-border", "border"]].map(([suffix, name]) => [`--brand-accent-${pair.accent}${suffix}`, pair[name]]).concat([[`--chart-brand-accent-${pair.accent}`, pair.chart]])), theme, value);
+      for (let n = 1; n <= 3; n++) {
+        const chart = portalApproved[theme]?.[value]?.[`--chart-${n}`];
+        if (chart && generics.includes(theme)) expected[`--chart-brand-accent-${n}`] = chart;
+      }
       for (const [key, color] of Object.entries(expected)) expect(normalize(measured[key]), `${theme}/${value}/${key}`).toBe(normalize(color));
     }
     const content = await readLegibility(page, ".brand-accent-examples");
@@ -121,7 +126,8 @@ test("generic brand pairs preserve chart roles and approved high contrast policy
   test.skip(info.project.name === "chromium-mobile", "Token cascade independent of viewport.");
   await page.setContent("<html><body></body></html>");
   await page.addStyleTag({ content: readFileSync("dist/styles.css", "utf8") + readFileSync("dist/themes.css", "utf8") });
-  const failures = await page.evaluate(policy => {
+  const approved = JSON.parse(readFileSync("docs/illustrations/portal-approved-overrides.json", "utf8")).overrides;
+  const failures = await page.evaluate(({ policy, approved }) => {
     const failures: string[] = [];
     for (const theme of ["default", "azul1", "azul2", "azul3", "laranja1", "laranja2", "verde1", "verde2", "verde3", "verde4", "rosa1"]) for (const mode of ["light", "dark", "high-light", "high-dark"]) for (const host of ["html", "body"]) for (const identity of ["class", "attribute"]) {
       for (const el of [document.documentElement, document.body]) { el.className = ""; el.removeAttribute("data-ds-theme"); }
@@ -130,11 +136,11 @@ test("generic brand pairs preserve chart roles and approved high contrast policy
       if (identity === "class") el.className = theme; else el.dataset.dsTheme = theme;
       const style = getComputedStyle(document.body);
       for (let n = 1; n <= 3; n++) for (const [role, fallback] of [[`--brand-accent-${n}-content`, "--content-primary"], [`--chart-brand-accent-${n}`, `--chart-${n}`], ...(mode.startsWith("high") ? [[`--brand-accent-${n}-soft`, "--surface-muted"], [`--brand-accent-${n}-border`, "--border-default"]] : [])]) {
-        if (style.getPropertyValue(role).replace(/\s/g, "") !== (mode === "high-dark" ? policy[role] : style.getPropertyValue(fallback)).replace(/\s/g, "")) failures.push(`${theme}/${mode}/${host}/${identity}: ${role}`);
+        if (style.getPropertyValue(role).replace(/\s/g, "") !== (mode === "high-dark" ? policy[role] : approved[theme]?.[mode]?.[role] ?? style.getPropertyValue(fallback)).replace(/\s/g, "")) failures.push(`${theme}/${mode}/${host}/${identity}: ${role}`);
       }
     }
     return failures;
-  }, highDarkPolicy);
+  }, { policy: highDarkPolicy, approved });
   expect(failures).toEqual([]);
 });
 

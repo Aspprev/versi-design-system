@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -5,6 +6,7 @@ import type * as IllustrationAssets from "../../../src/components/illustrations"
 import { expect, test } from "@playwright/test";
 import { DESIGN_SYSTEM_THEMES } from "../../../src/theme-presets";
 import { contrastRatio } from "../../helpers/contrast";
+const requirePackage = createRequire(import.meta.url);
 
 const css = readFileSync("dist/styles.css", "utf8") + readFileSync("dist/themes.css", "utf8");
 const original = JSON.parse(readFileSync("docs/reconciliation/original-chart-palettes.json", "utf8")) as Record<string, Record<string, string>>;
@@ -68,7 +70,7 @@ for (const theme of DESIGN_SYSTEM_THEMES) test(`${theme}: quatro modos, classe/a
 test("assets: cores fixas, pares dos checkbox e troca dinâmica nos 72 contextos", async ({ page }) => {
   // Compiled JSX uses React's runtime rather than Playwright's JSX transform.
   const compiledPath = "../../../dist/illustrations/index.js";
-  const assets = await import(compiledPath) as typeof IllustrationAssets;
+  const assets = requirePackage(compiledPath) as typeof IllustrationAssets;
   const selected = [assets.IllustrationPortalBanner, assets.IllustrationError, assets.IllustrationLoginHmgImg, assets.IllustrationUnderDevelopmentImage, assets.IllustrationVantagens, assets.IllustrationInvestment, assets.IllustrationImpostoRendaImg, assets.IllustrationUnableImage, assets.IllustrationContribuicaoAdicionalImg];
   await page.setContent('<html><head></head><body>'+selected.map((Asset,i) => renderToStaticMarkup(createElement(Asset,{className:`asset-${i}`,style:{width:380,height:280}}))).join("")+'</body></html>');
   await page.addStyleTag({content:css+'body{background:rgb(var(--surface-page));color:rgb(var(--content-primary));display:grid;grid-template-columns:repeat(3,380px);gap:16px;}'});

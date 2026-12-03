@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createElement, type SVGProps } from "react";
@@ -6,15 +7,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "@playwright/test";
 import { DESIGN_SYSTEM_THEMES } from "../../../src/theme-presets";
 import { contrastRatio } from "../../helpers/contrast";
+const requirePackage = createRequire(import.meta.url);
 
 const css=readFileSync("dist/styles.css","utf8")+readFileSync("dist/themes.css","utf8");
 const policy=JSON.parse(readFileSync("docs/high-contrast-dark/policy.json","utf8")).tokens as Record<string,string>;
 const baseline=JSON.parse(readFileSync("docs/high-contrast-dark/other-modes-baseline.json","utf8")) as {names:string[];contexts:Record<string,{tokens:string;illustrations:string}>};
+const approved = JSON.parse(readFileSync("docs/high-contrast-dark/approved-0.8.1-differences.json", "utf8")).contexts as Record<string, { tokens: Record<string, { from: string; to: string }>; illustrations: { from: string; to: string } }>;
 const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
 const normalize=(s:string)=>s.replace(/\s/g,"");
 test.skip(({isMobile})=>isMobile,"Política e cascata independentes do viewport.");
 
-async function assetMarkup(){const compiledPath="../../../dist/illustrations/index.js";const assets=await import(compiledPath) as typeof IllustrationAssets;return Object.entries(assets).map(([name,Asset])=>renderToStaticMarkup(createElement(Asset,{"data-asset":name} as SVGProps<SVGSVGElement>))).join("");}
+async function assetMarkup(){const compiledPath="../../../dist/illustrations/index.js";const assets=requirePackage(compiledPath) as typeof IllustrationAssets;return Object.entries(assets).map(([name,Asset])=>renderToStaticMarkup(createElement(Asset,{"data-asset":name} as SVGProps<SVGSVGElement>))).join("");}
 
 test("três modos preservados: todos os tokens e cores dos 29 SVGs nos 18 temas",async({page})=>{
   test.setTimeout(180_000);
@@ -30,8 +33,14 @@ test("três modos preservados: todos os tokens e cores dos 29 SVGs nos 18 temas"
       const illustrations=[...document.querySelectorAll('svg[data-asset]')].map(svg=>[svg.getAttribute('data-asset'),[...svg.querySelectorAll('path,circle,rect,ellipse,polygon,polyline,line,text,g')].map(el=>{const st=getComputedStyle(el);return [st.fill,st.stroke,st.strokeWidth,st.opacity,st.fillOpacity,st.strokeOpacity];})]);
       return {tokens,illustrations};
     },{theme,mode,names:baseline.names});
-    expect(hash(actual.tokens),`${key}/tokens`).toBe(expected.tokens);
-    expect(hash(actual.illustrations),`${key}/SVG`).toBe(expected.illustrations);
+    const changes = approved[key];
+    for (const [name, change] of Object.entries(changes.tokens)) {
+      expect(actual.tokens[name], `${key}/${name}/approved`).toBe(change.to);
+      actual.tokens[name] = change.from;
+    }
+    expect(hash(actual.tokens),`${key}/historical tokens outside approved differences`).toBe(expected.tokens);
+    expect(changes.illustrations.from,`${key}/historical SVG reference`).toBe(expected.illustrations);
+    expect(hash(actual.illustrations),`${key}/approved SVG`).toBe(changes.illustrations.to);
   }
 });
 
@@ -60,7 +69,7 @@ test("política vence identidades, escopos e previews inline e alcança portais"
   }
 });
 
-test("SVGs: cabelo preto, cores narrativas, banner, notas verdes e lupa preta",async({page})=>{
+test("SVGs: cabelo preto, cores narrativas, banner, notas neutras e lupa preta",async({page})=>{
   await page.setContent('<html data-color-scheme="dark" data-contrast="high"><head></head><body>'+await assetMarkup()+'</body></html>');
   await page.addStyleTag({content:css+'body{background:#000;color:#ffff00;display:grid;grid-template-columns:repeat(4,300px);gap:16px}svg[data-asset]{width:300px;height:240px}'});
   const result=await page.evaluate(()=>{
@@ -68,19 +77,21 @@ test("SVGs: cabelo preto, cores narrativas, banner, notas verdes e lupa preta",a
     const asset=(name:string)=>document.querySelector(`[data-asset="${name}"]`)!;
     const banner=asset('IllustrationPortalBanner');
     return {
-      ink:[...document.querySelectorAll('svg [fill="#191C1F"]:not([data-brand-accent])')].map(fill),
+      ink:[...document.querySelectorAll('svg [fill="#191C1F"]:not([data-brand-accent]):not([data-illustration-role="on-paper"])')].map(fill),
       valid:[...document.querySelectorAll('svg[data-asset]')].map(svg=>['--illustration-accent','--illustration-ink','--illustration-support'].every(n=>CSS.supports('color',getComputedStyle(svg).getPropertyValue(n)))),
-      banner:{field:fill(banner),text:fill(banner.querySelector('[fill*="portal-banner-text"]')!),circles:[...banner.querySelectorAll('circle')].map(fill),clothes:[1,2,3].map(n=>fill(banner.querySelector(`[data-brand-accent="${n}"]`)!))},
-      notes:[...asset('IllustrationPixRecorrenteImg').querySelectorAll('[data-brand-accent]')].map(fill),
+      paper:[...asset('IllustrationPasswordRecovery').querySelectorAll('[data-illustration-role="on-paper"]')].map(fill),
+      banner:{field:fill(banner.querySelector('[data-illustration-role="banner-field"]')!),text:fill(banner.querySelector('[fill*="portal-banner-text"]')!),circles:[...banner.querySelectorAll('circle')].map(fill),clothes:[1,2,3].map(n=>fill(banner.querySelector(`[data-brand-accent="${n}"]`)!))},
+      notes:[...asset('IllustrationPixRecorrenteImg').querySelectorAll('[data-illustration-role="background"]')].map(fill),
       search:[...asset('IllustrationSearch').querySelectorAll('[data-illustration-high-dark="ink"]')].map(fill),
-      successChecks:['IllustrationMobileInbox','IllustrationAtivarPixImg'].map(name=>({bg:fill(asset(name).querySelector('[data-illustration-success]')!),fg:fill(asset(name).querySelector('[data-illustration-on-success]')!)})),
-      fixed:[...document.querySelectorAll('svg [fill]:not([data-illustration-success]):not([data-illustration-error])')].filter(el=>/^#(?:EAB308|A16207|80868E|A8ADB4|42BE65|D80813|FFBE9D|AE7461)$/i.test(el.getAttribute('fill')!)).map(el=>({original:el.getAttribute('fill')!,computed:fill(el)})),
+      successChecks:['IllustrationMobileInbox','IllustrationAtivarPixImg','IllustrationDone'].map(name=>({bg:fill(asset(name).querySelector('[data-illustration-success], [data-illustration-role="confirmation"]')!),fg:fill(asset(name).querySelector('[data-illustration-on-success], [data-illustration-role="on-success"]')!)})),
+      fixed:[...document.querySelectorAll('svg [fill]:not([data-illustration-success]):not([data-illustration-error]):not([data-illustration-role="confirmation"])')].filter(el=>/^#(?:EAB308|A16207|80868E|A8ADB4|42BE65|D80813|FFBE9D|AE7461)$/i.test(el.getAttribute('fill')!)).map(el=>({original:el.getAttribute('fill')!,computed:fill(el)})),
     };
   });
   expect(result.ink.length).toBeGreaterThan(100);expect(new Set(result.ink)).toEqual(new Set(['rgb(0, 0, 0)']));
   expect(result.valid.every(Boolean)).toBe(true);
+  expect(result.paper).toHaveLength(3);expect(new Set(result.paper)).toEqual(new Set(['rgb(25, 28, 31)']));
   expect(result.banner).toEqual({field:'rgb(255, 223, 0)',text:'rgb(0, 0, 0)',circles:['rgb(255, 255, 255)','rgb(255, 255, 255)'],clothes:['rgb(102, 179, 255)','rgb(255, 133, 157)','rgb(204, 153, 255)']});
-  expect(result.notes).toHaveLength(4);expect(new Set(result.notes)).toEqual(new Set(['rgb(22, 83, 43)']));
+  expect(result.notes).toHaveLength(4);expect(new Set(result.notes)).toEqual(new Set(['rgb(189, 197, 205)']));
   expect(result.search).toEqual(['rgb(0, 0, 0)','rgb(0, 0, 0)']);
   for(const pair of result.successChecks)expect(contrastRatio(pair.fg,pair.bg)).toBeGreaterThanOrEqual(7);
   for(const v of result.fixed){const rgb=v.original.slice(1).match(/../g)!.map(c=>parseInt(c,16));expect(v.computed,v.original).toBe(`rgb(${rgb.join(', ')})`);}

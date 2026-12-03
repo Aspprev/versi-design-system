@@ -24020,15 +24020,15 @@
         },
         {
           "property": "--brand-accent-1-content",
-          "value": "255,255,255"
+          "value": "0,96,76"
         },
         {
           "property": "--brand-accent-2-content",
-          "value": "255,255,255"
+          "value": "73,57,150"
         },
         {
           "property": "--brand-accent-3-content",
-          "value": "255,255,255"
+          "value": "92,62,148"
         },
         {
           "property": "--brand-accent-1-border",
@@ -24209,15 +24209,15 @@
         },
         {
           "property": "--brand-accent-1-content",
-          "value": "255,255,255"
+          "value": "65,82,33"
         },
         {
           "property": "--brand-accent-2-content",
-          "value": "255,255,255"
+          "value": "132,43,62"
         },
         {
           "property": "--brand-accent-3-content",
-          "value": "255,255,255"
+          "value": "133,67,8"
         },
         {
           "property": "--brand-accent-1-border",

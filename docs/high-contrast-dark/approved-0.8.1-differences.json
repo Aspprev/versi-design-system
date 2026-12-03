@@ -1,0 +1,1551 @@
+{
+  "description": "Approved 0.8.1 artwork and HC-light palette changes, plus 0.8.2 soft-surface content contrast. Historical baseline remains immutable. Normal modes change only the five explicitly approved assets; HC-light also changes neutral roles and banner garments. All 54 historical hashes verified against the preserved 0.8.0 package before deriving these differences.",
+  "reference": {
+    "version": "0.8.0",
+    "sha256": "76a6a8b10f88f4b2413ce12315f3ae5c32ca51362e73d7a6eb87472c2b9857e6"
+  },
+  "contexts": {
+    "default/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "82830322811d8753dc3acf97b58e733fbf6d18b167d09f1fca31b2e1b054d968",
+        "to": "a905a1711a109396fb924917d46e49d14ebc5908a49e8e371b9f2935345eb8c7",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "default/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "7d7959c4c4f1921d4cb15b83e4aa2b6907523707ecc083264c767f79a596fd27",
+        "to": "4d579af919130da7ce502c08b19f606eb13a3840660446f91921afde2ae6f430",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "default/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "55348c8cd0cb47c730f4345348275eea62f10055357841a6f44705318e109d52",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "azul1/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "82830322811d8753dc3acf97b58e733fbf6d18b167d09f1fca31b2e1b054d968",
+        "to": "a905a1711a109396fb924917d46e49d14ebc5908a49e8e371b9f2935345eb8c7",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul1/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "7d7959c4c4f1921d4cb15b83e4aa2b6907523707ecc083264c767f79a596fd27",
+        "to": "4d579af919130da7ce502c08b19f606eb13a3840660446f91921afde2ae6f430",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul1/high-light": {
+      "tokens": {
+        "--action-primary-background": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--action-primary-background-active": {
+          "from": "0,0,0",
+          "to": "22,44,100"
+        },
+        "--action-primary-background-hover": {
+          "from": "0,0,0",
+          "to": "5,54,111"
+        },
+        "--action-primary-ghost-background": {
+          "from": "248,250,252",
+          "to": "235,240,255"
+        },
+        "--brand-accent-1": {
+          "from": "17,17,17",
+          "to": "0,96,76"
+        },
+        "--brand-accent-1-border": {
+          "from": "118,118,118",
+          "to": "0,96,76"
+        },
+        "--brand-accent-1-content": {
+          "from": "0,0,0",
+          "to": "0,96,76"
+        },
+        "--brand-accent-1-soft": {
+          "from": "229,229,229",
+          "to": "232,245,240"
+        },
+        "--brand-accent-2": {
+          "from": "17,17,17",
+          "to": "73,57,150"
+        },
+        "--brand-accent-2-border": {
+          "from": "118,118,118",
+          "to": "73,57,150"
+        },
+        "--brand-accent-2-content": {
+          "from": "0,0,0",
+          "to": "73,57,150"
+        },
+        "--brand-accent-2-soft": {
+          "from": "229,229,229",
+          "to": "241,237,255"
+        },
+        "--brand-accent-3": {
+          "from": "17,17,17",
+          "to": "92,62,148"
+        },
+        "--brand-accent-3-border": {
+          "from": "118,118,118",
+          "to": "92,62,148"
+        },
+        "--brand-accent-3-content": {
+          "from": "0,0,0",
+          "to": "92,62,148"
+        },
+        "--brand-accent-3-soft": {
+          "from": "229,229,229",
+          "to": "245,237,255"
+        },
+        "--chart-1": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--chart-brand-accent-1": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--chart-donut-1": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--chart-invested": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--checkbox-selected": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--content-link": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--content-on-brand": {
+          "from": "0,0,0",
+          "to": "255,255,255"
+        },
+        "--field-border-active": {
+          "from": "17,17,17",
+          "to": "7,68,138"
+        },
+        "--focus-ring": {
+          "from": "0,0,0",
+          "to": "7,68,138"
+        },
+        "--loading-circular-indicator": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--primary-1": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--primary-2": {
+          "from": "0,0,0",
+          "to": "5,54,111"
+        },
+        "--primary-3": {
+          "from": "0,0,0",
+          "to": "22,44,100"
+        },
+        "--primary-4": {
+          "from": "118,118,118",
+          "to": "197,214,254"
+        },
+        "--primary-5": {
+          "from": "248,250,252",
+          "to": "235,240,255"
+        },
+        "--radio-selected": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--selection-background": {
+          "from": "248,250,252",
+          "to": "235,240,255"
+        },
+        "--selection-background-hover": {
+          "from": "229,229,229",
+          "to": "218,230,255"
+        },
+        "--selection-border": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--selection-content": {
+          "from": "0,0,0",
+          "to": "5,54,111"
+        },
+        "--status-primary-outline-border": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--status-primary-outline-foreground": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--status-primary-soft-background": {
+          "from": "248,250,252",
+          "to": "235,240,255"
+        },
+        "--status-primary-soft-foreground": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        },
+        "--switch-track-primary-on": {
+          "from": "33,33,33",
+          "to": "7,68,138"
+        }
+      },
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "86b31b9a5eec6548032b1f09c7040c6dc6d0bb5c796565833fdb6ec53f26b307",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "azul2/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "4586732bf70f06c998b772c1a0a780925d9e5298fa79419a5f15072412e27647",
+        "to": "4946bb2ff333dfbae7184c9e5450dcf21f66933650cd03699a4fd96019e2c477",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul2/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "7d7959c4c4f1921d4cb15b83e4aa2b6907523707ecc083264c767f79a596fd27",
+        "to": "4d579af919130da7ce502c08b19f606eb13a3840660446f91921afde2ae6f430",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul2/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "azul3/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c97cb04715cadfae45b098ea082afb2a582ae1a0cc1790077ee31d4445836a20",
+        "to": "0f250e898a4dcef5a8e74aef965c90e57532a78c22c36b6263960dca8ab77743",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul3/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "7d7959c4c4f1921d4cb15b83e4aa2b6907523707ecc083264c767f79a596fd27",
+        "to": "4d579af919130da7ce502c08b19f606eb13a3840660446f91921afde2ae6f430",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "azul3/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "laranja1/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "e668dde11914e993936f1dda4055dc4b3c7ac9e4255b235a2f76d4c66cb861d7",
+        "to": "4e90485f1b91e2a9778be9313750e456d3e6b60c54c50d57ab29b2a974ccacf3",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "laranja1/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "9f59ed39fe4e2d59738877e11b48206ea5caecf4837ca684f17fd1458c6eac99",
+        "to": "07e880ef4a407890f4e9fd9709ab33ce5be45541ed5448a5b4d91c97fc8f9af2",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "laranja1/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "laranja2/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "b392015fe976c921b659125fddde4402a5957243e35175cc92af9955f126be83",
+        "to": "25b530410e55e7efcb5a75ac1351e7755d10ed1fa257e4505c6a3bf1e7d259a8",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "laranja2/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "a1537a814662b5e5e53d7cdd02a9aa3d9c3862ba3724792d943f7c8d0697528f",
+        "to": "61cfa894e5607de46cdbf39625909ca74ba4e8f4dd656edecdc1f5da3de2f3b8",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "laranja2/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "verde1/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "e25f2f471f2fa2c91ce57874728067d4951f4ed898db9eb39d9c248e68a86242",
+        "to": "900281c8026e66390ecc256a0f7f2ea7420f4b2408a04b0d1cc30f1e8469ee60",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde1/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "27e90bb36ad310762796ba1dd9e12c83b84ef7fb76149daedc79ce1f6456ea77",
+        "to": "e5b98c26cae95b23cbf93f8a0e1390af773bcff7f391c834a2311c354ff6756c",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde1/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "verde2/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "28c9b3dd77d70dd1022ad9215f6bd87ff9d7b6b7ab6e82725a47092c3266aac7",
+        "to": "e45fc2f1bd033458b63c9fe89d8b770b590ff661330ad7c68615db0f15ac5a74",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde2/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "19ac1441ae7781a8f15205a7901f8fede75e1bdbce0b5fa72800288084a417fb",
+        "to": "eebaec9f317e6b4ac26186e7ab30fa28e647218f2919ca70e13a8ec46af65d00",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde2/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "verde3/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "9faa3ea5f2e0e0fe815402e6bf359cf9e8b1f64f561ca697b4f3fe022a09d82f",
+        "to": "35c32fa6132fbae03eaefff1f9efefff530730f1f24d11b2c0d2725fe1d17f4a",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde3/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "3d163e75a51974f69756fa8e1b08f941d59efb9287654aaee8bc12478c491547",
+        "to": "9e86eb9106406fa9e12cb7f375fc0248a2e5285e27fc13ac60b28e284dd0c46c",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde3/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "verde4/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "014f6d96163150ad82ceedc8c04356309007c8142667f9a9cfeb372123dd2bd3",
+        "to": "b60e4248d39f79c7c7160b82246edf2be6578a786618a3876e1829778d4f1e0d",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde4/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "f6e733476d91834d25fd55be06281483b0c67bbb687a9244661872207bed76fa",
+        "to": "8518227feb2521356046f842639581985b7eea8235cbde1fa071fe49308aa934",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "verde4/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "rosa1/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "4b1a87edd4a842a062c053ab785e98590a74fedf6bef57bb37b7d31213f533bb",
+        "to": "2e71aacb2696dc425a97e6e128ddde929bb70fd0a10fc7d7c5d5e893ba74f461",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "rosa1/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "924c69ce23f07d43d9cb398f36608fbe299b9f06b47c368eefd90c14d805726b",
+        "to": "2e333d8ac4777357611660d04b8703f6de63b85949fa3eeed8f2322651d1dbcb",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "rosa1/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c59e149511606dc93d2d3b534a2134df27955e49f144517aa06d119989b1ef7a",
+        "to": "c9a04c779822b0af012c17f6c847c17dd084992937dda6ec3ca3f1af25038db9",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2178/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "3db21a70311c9cfa59f37bc100e443997a7a3f47fce9e4569ecbfce35d48fbc8",
+        "to": "3d0e0f90566b80b27ecb35a4f2018016df85951514663f37f1a413fbc56ad536",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2178/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "9dd2a538721ad829d3195c7b636b2677f4ba43483715455b2c707012da014958",
+        "to": "5d9d98f1c88f9cd2e4ee7cf9c16f267c7a5109fc6d6ba2a3a9f08d3d13df6ef3",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2178/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "da676fedc26a33d152659da4cb855945cea2bb78838a8b6d75961fed217d7eac",
+        "to": "7bc88fb6e03fd7f7398560aa7163b86d1267e6c0659545d497cdbcf35449284b",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2156/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "b392015fe976c921b659125fddde4402a5957243e35175cc92af9955f126be83",
+        "to": "25b530410e55e7efcb5a75ac1351e7755d10ed1fa257e4505c6a3bf1e7d259a8",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2156/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "de19010826835a1a9577dd80662d674f88d3984fc69fd4e125a355c95b31373a",
+        "to": "e1e08703eae4025ab1a196fa509a08987ce31db9c0ad0ca2586d14cef5f85eed",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2156/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "752ddf2cf9c7da6f5c2570a29a8d4693a0fe5608c9f1416868bfe11285093762",
+        "to": "c78f4a16ba907699bc031be1f7a38690dca578790be391ff54d81389bcc1fba5",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2140/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "1cb0b3a2173c667bb8ab0f3dc93df27eb7c82818a00b4ced37432388b32afb54",
+        "to": "7fd51a3b3cef50520cae91b31058626007f3626629bab98fffbda40e97793cb7",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2140/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "aeb3c0bd396d29ea7215588d866cae55f47935f4312fdf6ab98b61d94b69f7fd",
+        "to": "398af92234c284558f4e5807d632b565bb8aa8a3a6684465518477392b687df8",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2140/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "da676fedc26a33d152659da4cb855945cea2bb78838a8b6d75961fed217d7eac",
+        "to": "7bc88fb6e03fd7f7398560aa7163b86d1267e6c0659545d497cdbcf35449284b",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2133/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c361a3d44dd72b0c282189d78f9539621a09370e8bd91e3882ccdee7c4510ddc",
+        "to": "2ce9951cb83e8c40e42f871828ea82eed6a984951d481b0ad632c4f6d9af6fa0",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2133/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "144d213c2523e788119a5d5ea0f41b4e4f7611629c9e1838e694d693633289dc",
+        "to": "31e040cdabf376df684e302711ba47dd5935e6ecbb767d06a54123f4581679d6",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2133/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "3a3531b104b144b2a0ba6aa3ce81e2cfa81d39dc25df07467c4910a1d6d51989",
+        "to": "04d3da49cce0ae4fe3361e69d4959e64c9d238a862d86e55b34ea83ff879b8b2",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2170/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "e01a3aab123638372bae6a299b113162b033d66960d1b4912322faefcfdd703f",
+        "to": "3906f65e479273d5eaa83c887a26cfe1f45c9617e8cc1227dc0fd414c89dae69",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2170/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "c1144279f979b4c21ddca7229d4c016424178fdf842869686e476dcf5faae3f2",
+        "to": "e0b33b66fa90831717b1422cba3cb55bc655e5dd69fa6dc226dcb6a00f753697",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2170/high-light": {
+      "tokens": {
+        "--action-primary-background": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--action-primary-background-active": {
+          "from": "58,75,29",
+          "to": "6,32,65"
+        },
+        "--action-primary-background-hover": {
+          "from": "66,85,32",
+          "to": "9,43,86"
+        },
+        "--action-primary-ghost-background": {
+          "from": "237,239,233",
+          "to": "235,241,249"
+        },
+        "--brand-accent-1": {
+          "from": "41,56,92",
+          "to": "65,82,33"
+        },
+        "--brand-accent-1-border": {
+          "from": "0,0,0",
+          "to": "65,82,33"
+        },
+        "--brand-accent-1-content": {
+          "from": "0,0,0",
+          "to": "65,82,33"
+        },
+        "--brand-accent-1-soft": {
+          "from": "255,255,255",
+          "to": "243,246,237"
+        },
+        "--brand-accent-2": {
+          "from": "69,121,123",
+          "to": "132,43,62"
+        },
+        "--brand-accent-2-border": {
+          "from": "0,0,0",
+          "to": "132,43,62"
+        },
+        "--brand-accent-2-content": {
+          "from": "0,0,0",
+          "to": "132,43,62"
+        },
+        "--brand-accent-2-soft": {
+          "from": "255,255,255",
+          "to": "252,239,241"
+        },
+        "--brand-accent-3": {
+          "from": "74,127,131",
+          "to": "133,67,8"
+        },
+        "--brand-accent-3-border": {
+          "from": "0,0,0",
+          "to": "133,67,8"
+        },
+        "--brand-accent-3-content": {
+          "from": "0,0,0",
+          "to": "133,67,8"
+        },
+        "--brand-accent-3-soft": {
+          "from": "255,255,255",
+          "to": "253,241,229"
+        },
+        "--chart-1": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--chart-2": {
+          "from": "41,56,92",
+          "to": "65,82,33"
+        },
+        "--chart-3": {
+          "from": "69,121,123",
+          "to": "132,43,62"
+        },
+        "--chart-4": {
+          "from": "134,100,176",
+          "to": "133,67,8"
+        },
+        "--chart-balance": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--chart-donut-1": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--chart-donut-2": {
+          "from": "41,56,92",
+          "to": "65,82,33"
+        },
+        "--chart-donut-3": {
+          "from": "69,121,123",
+          "to": "132,43,62"
+        },
+        "--chart-donut-4": {
+          "from": "134,100,176",
+          "to": "133,67,8"
+        },
+        "--chart-invested": {
+          "from": "41,56,92",
+          "to": "65,82,33"
+        },
+        "--checkbox-selected": {
+          "from": "118,118,118",
+          "to": "12,54,108"
+        },
+        "--content-link": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--field-border-active": {
+          "from": "17,17,17",
+          "to": "12,54,108"
+        },
+        "--focus-indicator-color": {
+          "from": "rgb(0,0,0)",
+          "to": "rgb(12,54,108)"
+        },
+        "--focus-ring": {
+          "from": "0,0,0",
+          "to": "12,54,108"
+        },
+        "--loading-circular-indicator": {
+          "from": "15,98,193",
+          "to": "12,54,108"
+        },
+        "--primary-1": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--primary-2": {
+          "from": "66,85,32",
+          "to": "9,43,86"
+        },
+        "--primary-3": {
+          "from": "58,75,29",
+          "to": "6,32,65"
+        },
+        "--primary-4": {
+          "from": "186,194,172",
+          "to": "158,187,222"
+        },
+        "--primary-5": {
+          "from": "237,239,233",
+          "to": "235,241,249"
+        },
+        "--radio-selected": {
+          "from": "118,118,118",
+          "to": "12,54,108"
+        },
+        "--selection-background": {
+          "from": "73,94,36",
+          "to": "235,241,249"
+        },
+        "--selection-background-hover": {
+          "from": "66,85,32",
+          "to": "214,227,243"
+        },
+        "--selection-border": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--selection-content": {
+          "from": "255,255,255",
+          "to": "9,43,86"
+        },
+        "--status-primary-outline-border": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--status-primary-outline-foreground": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--status-primary-soft-background": {
+          "from": "237,239,233",
+          "to": "235,241,249"
+        },
+        "--status-primary-soft-foreground": {
+          "from": "73,94,36",
+          "to": "12,54,108"
+        },
+        "--switch-track-primary-on": {
+          "from": "118,118,118",
+          "to": "12,54,108"
+        }
+      },
+      "illustrations": {
+        "from": "a339959c81d6472579b24094d0097546fad712d1f00cd7bcb8a373be65d60067",
+        "to": "097752a093cacc1837c8b0d794c402491c89145cdcbf0499025a931a30befb1b",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2162/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "d12c5f0cc8195b51de505177c45eaf17a2325579b0e34fd2cec10a606d98a4b2",
+        "to": "4a090d2e7c75c593bc948c812fec997644d151d4427fbab82166849826517aa7",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2162/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "f592dff5357ae9c8aeefeb0c528587a568d9fd491557953f90e0d0971a50b755",
+        "to": "5856214c465331e9bac21c52e10d02102117dc0c383ca37bbdb6884b7fdf9e6d",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2162/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "26738350ce46aa8ecab66bbc909b659fa51509805c7a88e6c61680cc67dc0519",
+        "to": "4468b54f638c5a8f7eaee970c61451590982e01bf59fd2222c3824c6e671e864",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    },
+    "custom2157/light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "68e9080b7adf1317b31f84e866467f98aa165710b468c656f49baf111d2c374a",
+        "to": "1bb41a021c54e0ee7a4b751302d9c4f6fb43d4387aedfaca07073450dba0eeca",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2157/dark": {
+      "tokens": {},
+      "illustrations": {
+        "from": "a565e8ef7b8ad3fa7218ea677a9dbfe2c912dbc1f873edc51446f39c6afb8210",
+        "to": "43bd1a8b8c1982dd9d81147b17f373b8bacb9ba64936cab02b4ba434c57a4c11",
+        "changedAssets": [
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDone",
+          "IllustrationPasswordRecovery",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg"
+        ]
+      }
+    },
+    "custom2157/high-light": {
+      "tokens": {},
+      "illustrations": {
+        "from": "349c268fadbdac8c26154c153bd195e5f327ea8060a866c78c813271d0fc81dd",
+        "to": "26bee4df37eb7682b5e8d630db93cf973b48f0f537f1afe76fe311ca256de96b",
+        "changedAssets": [
+          "IllustrationAtivarPixImg",
+          "IllustrationCompleted",
+          "IllustrationContribuicaoAdicionalImg",
+          "IllustrationDocumentosEmprestimoImg",
+          "IllustrationDone",
+          "IllustrationEmail",
+          "IllustrationError",
+          "IllustrationFaleConosco",
+          "IllustrationGetCode",
+          "IllustrationImpostoRendaImg",
+          "IllustrationInvestment",
+          "IllustrationLoginAdminImg",
+          "IllustrationLoginHmgImg",
+          "IllustrationLoginProdImg",
+          "IllustrationMobileInbox",
+          "IllustrationNotFoundImage",
+          "IllustrationPasswordRecovery",
+          "IllustrationPesquisaSatisfacao",
+          "IllustrationPiggyBank",
+          "IllustrationPixRecorrenteImg",
+          "IllustrationPortalBanner",
+          "IllustrationSearch",
+          "IllustrationSelectingTeam",
+          "IllustrationTestemunha",
+          "IllustrationUnableImage",
+          "IllustrationUnauthorizedImage",
+          "IllustrationUnauthorizedImageAlternate",
+          "IllustrationUnderDevelopmentImage",
+          "IllustrationVantagens"
+        ]
+      }
+    }
+  }
+}

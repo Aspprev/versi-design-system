@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.2 — 2026-12-03 — correções da validação de publicação
+
+- Corrigido o contraste de texto e ícones sobre fundos suaves dos detalhes de marca de Azul 1 e custom2170 no alto contraste claro, preservando as cores das ilustrações e os placeholders.
+- Corrigida a leitura dos módulos compilados nos testes Playwright pelo carregador nativo do Node, evitando transformação indevida de ESM no Linux.
+- Reconciliados os contratos anteriores com os desenhos, notas Pix neutras e paletas aprovados na 0.8.1; referências históricas mantidas e diferenças documentadas separadamente.
+- Relatórios dos testes de ações passam a ser anexos do Playwright, sem reescrever documentos versionados durante execuções paralelas.
+
+A tag v0.8.1 falhou na validação de navegador e não publicou o pacote. Esta versão incorpora seu conteúdo e as correções acima.
+
 ## 0.8.1 — 2026-12-03 — correções visuais e de foco
 
 - Incorporados os desenhos finais de cofrinho e contribuição eventual, com viewBox/recorte ampliado e IDs únicos compatíveis com SSR/hidratação.
