@@ -62,6 +62,7 @@ const TextArea: React.FC<TextAreaProps> = ({
         data-has-value={String(field.value ?? "").length > 0}
         className={classNames(
           FIELD_CONTROL_CLASS,
+          "versi-field-multiline",
           hasError ? "py-[calc(var(--spacing-4xs)-1px)]" : "py-1",
           {
             [FIELD_DISABLED_CLASS]: disabled,

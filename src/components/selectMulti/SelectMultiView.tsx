@@ -352,14 +352,14 @@ export function SelectMultiView(props: SelectMultiViewProps) {
             }
           }}
           className={cs(
-            "flex h-control-md w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-field-border-default bg-field-surface px-3 text-field-icon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-            error && "border-2 px-[calc(var(--spacing-xs)-1px)] border-field-border-error text-field-assistive-error",
+            "versi-field-control versi-field-padded flex h-control-md w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-field-border-default bg-field-surface px-3 text-field-icon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+            error && "versi-field-invalid border-2 px-[calc(var(--spacing-xs)-1px)] border-field-border-error text-field-assistive-error",
             !error &&
               isOpened &&
-              "border-field-border-active text-field-content",
+              "text-field-content",
             !error && selectedCount > 0 && "text-field-content",
             disabled &&
-              "cursor-not-allowed border-field-border-default bg-field-surface-disabled text-field-content-disabled",
+              "versi-field-disabled cursor-not-allowed border-field-border-default bg-field-surface-disabled text-field-content-disabled",
           )}
         >
           <span

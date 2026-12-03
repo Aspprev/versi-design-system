@@ -291,3 +291,4 @@ export type { ClientTheme, DesignSystemTheme } from "./theme-presets";
 
 export { resolveChartBrandPalette } from "./utils/chart-brand-palette";
 export type { ChartBrandPalette, ChartSeriesRole } from "./utils/chart-brand-palette";
+export type { ChartSeriesRecordOptions } from "./utils/chart-theme";

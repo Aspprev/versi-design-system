@@ -1,0 +1,140 @@
+{
+  "algorithm": "SHA-256",
+  "comparedFiles": 448,
+  "byteIdenticalFiles": 423,
+  "rawBeforeDigest": "dc8fd59a8f1c6681825d873490889920996172d27760c674386e655b4edd3764",
+  "rawAfterDigest": "fc62edd4b3e41f603f999ca8e235f63f72b6c64abd8abdc48ae134f4494badae",
+  "contentEquivalent": true,
+  "normalizations": [
+    "CRLF/LF, including sourcesContent in source maps",
+    "Internal chunk name and corresponding import/sourceMappingURL/manifest references",
+    "Order of union members in emitted TypeScript declarations; no statement or overload reordering"
+  ],
+  "verifiedDifferences": [
+    {
+      "file": "charts.js",
+      "currentFile": "charts.js",
+      "reason": "internal-chunk-name"
+    },
+    {
+      "file": "chunk-PWDVLICC.js",
+      "currentFile": "chunk-A7G3MJSS.js",
+      "reason": "internal-chunk-name"
+    },
+    {
+      "file": "chunk-PWDVLICC.js.map",
+      "currentFile": "chunk-A7G3MJSS.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "core.d.ts",
+      "currentFile": "core.d.ts",
+      "reason": "union-type-order"
+    },
+    {
+      "file": "index.js",
+      "currentFile": "index.js",
+      "reason": "internal-chunk-name"
+    },
+    {
+      "file": "manifest.json",
+      "currentFile": "manifest.json",
+      "reason": "internal-chunk-name"
+    },
+    {
+      "file": "illustrations/ativar-pix-img.js.map",
+      "currentFile": "illustrations/ativar-pix-img.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/contribuicao-adicional-img.js.map",
+      "currentFile": "illustrations/contribuicao-adicional-img.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/done.js.map",
+      "currentFile": "illustrations/done.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/error.js.map",
+      "currentFile": "illustrations/error.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/imposto-renda-img.js.map",
+      "currentFile": "illustrations/imposto-renda-img.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/index.d.ts",
+      "currentFile": "illustrations/index.d.ts",
+      "reason": "line-endings"
+    },
+    {
+      "file": "illustrations/index.js",
+      "currentFile": "illustrations/index.js",
+      "reason": "line-endings"
+    },
+    {
+      "file": "illustrations/investment.js.map",
+      "currentFile": "illustrations/investment.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/login-hmg-img.js.map",
+      "currentFile": "illustrations/login-hmg-img.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/login_admin-img.js.map",
+      "currentFile": "illustrations/login_admin-img.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/mobile-inbox.js.map",
+      "currentFile": "illustrations/mobile-inbox.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/not-found-image.js.map",
+      "currentFile": "illustrations/not-found-image.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/portal-banner.js.map",
+      "currentFile": "illustrations/portal-banner.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/search.js.map",
+      "currentFile": "illustrations/search.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/unable-image.js.map",
+      "currentFile": "illustrations/unable-image.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/unauthorized-image.js.map",
+      "currentFile": "illustrations/unauthorized-image.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/unauthorizedImage.js.map",
+      "currentFile": "illustrations/unauthorizedImage.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/under-development-image.js.map",
+      "currentFile": "illustrations/under-development-image.js.map",
+      "reason": "line-endings/source-map-name"
+    },
+    {
+      "file": "illustrations/vantagens.js.map",
+      "currentFile": "illustrations/vantagens.js.map",
+      "reason": "line-endings/source-map-name"
+    }
+  ]
+}

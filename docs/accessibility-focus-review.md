@@ -55,3 +55,18 @@ Button, OtpCodeInput, Pagination, controles de Table, FileViewer, ações de Not
 - [2.4.13 Focus Appearance — AAA](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance): requisitos adicionais de área e mudança de contraste. O equivalente a um contorno de 2px é referência deste critério AAA, não uma exigência universal do nível AA.
 
 A análise inicial não alterou componentes. As correções posteriores descritas acima devem ser conferidas no código e nos testes da versão 0.5.7. Permanecem necessários testes no contexto consumidor, incluindo sobreposições, superfícies personalizadas e os navegadores suportados.
+## Borda ativa dos campos — 03/12/2026
+
+Os campos usam `--field-border-focus` (preto no esquema claro e branco no escuro)
+para a borda de 2 px enquanto estão em uso. O estado vale por mouse e teclado,
+inclusive quando o seletor associado está aberto. A borda volta à espessura
+normal ao sair do campo; ter valor preenchido, por si só, não mantém o foco.
+Erros mantêm a borda semântica de erro e controles desabilitados não recebem a
+borda ativa. O padding dos campos compostos compensa o aumento da borda.
+
+Este estado é independente do contorno externo de navegação por teclado e não
+altera as cores de placeholder. O token anterior `field-border-active` permanece
+disponível por compatibilidade; os componentes usam o novo papel neutro de foco.
+O contrato cobre os quatro modos e identidades por classe ou `data-ds-theme`.
+
+Validação: 23 testes unitários dos componentes afetados e 16 testes Chromium passaram, incluindo os 18 temas nos quatro modos, estabilidade das dimensões, placeholders, erro e desabilitado. Build, tipos, lint e arquivos gerados foram conferidos. O orçamento total de CSS permanece em 390 KB, com 2 KB realocados de themes para styles.

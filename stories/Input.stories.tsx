@@ -45,6 +45,11 @@ export const Password: Story = {
   },
 };
 
+export const Focus: Story = {
+  name: "Ativo (foco)",
+  args: { label: "Nome", mask: undefined, placeholder: "Digite seu nome", autoFocus: true, helperText: "Borda de 2 px: preta no claro e branca no escuro." },
+};
+
 export const Error: Story = {
   name: "Erro",
   args: {

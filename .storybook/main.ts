@@ -11,7 +11,7 @@ const config: StorybookConfig = {
       ...viteConfig.server,
       watch: {
         ...viteConfig.server?.watch,
-        ignored: ["**/node_modules/**", "**/dist/**", "**/storybook-static/**", "**/playwright-report/**", "**/test-results/**", "**/coverage/**"],
+        ignored: ["**/node_modules/**", "**/dist/**", "**/storybook-static/**", "**/.local/**", "**/playwright-report/**", "**/test-results/**", "**/coverage/**"],
       },
     },
   }),

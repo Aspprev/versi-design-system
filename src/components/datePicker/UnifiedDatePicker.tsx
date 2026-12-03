@@ -840,7 +840,7 @@ const UnifiedDatePicker: React.FC<UnifiedDatePickerProps> = ({
                       onChange={(event) =>
                         handleMonthChange(Number(event.target.value))
                       }
-                      className="h-6 w-24 rounded-sm border-2 border-border-default bg-field-surface px-0.5 text-xs leading-3 text-field-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      className="versi-field-control h-6 w-24 rounded-sm border-2 border-border-default bg-field-surface px-0.5 text-xs leading-3 text-field-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       {MONTHS.map((month, monthIndex) => (
                         <option
@@ -864,7 +864,7 @@ const UnifiedDatePicker: React.FC<UnifiedDatePickerProps> = ({
                       onChange={(event) =>
                         handleYearChange(Number(event.target.value))
                       }
-                      className="h-6 w-[58px] rounded-sm border-2 border-border-default bg-field-surface px-0.5 text-xs leading-3 text-field-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      className="versi-field-control h-6 w-[58px] rounded-sm border-2 border-border-default bg-field-surface px-0.5 text-xs leading-3 text-field-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       {selectableYears.map((year) => (
                         <option key={year} value={year}>

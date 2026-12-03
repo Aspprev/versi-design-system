@@ -1,6 +1,6 @@
 {
   "name": "@aspprev/versi-ds",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -157,7 +157,7 @@
     "storybook:standalone": "storybook dev -p 6007",
     "build-storybook": "storybook build",
     "lint": "eslint .",
-    "test": "vitest run --config vitest.config.ts --pool=threads --maxWorkers=1",
+    "test": "vitest run --config vitest.config.ts",
     "test:watch": "vitest --config vitest.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.stories.json",
     "test:visual": "playwright test --config=playwright.config.ts",
@@ -179,8 +179,10 @@
     "tsup": {
       "esbuild": "^0.28.1"
     },
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.2",
+    "ws": "8.23.1"
   },
   "publishConfig": {
     "access": "public"

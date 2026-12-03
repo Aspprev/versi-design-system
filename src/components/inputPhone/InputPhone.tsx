@@ -497,7 +497,7 @@ export function InputPhone({
         <div
           data-has-value={phoneDigits.length > 0}
           className={classNames(
-            "field-keyboard-focus-ring flex w-full min-w-0 min-h-control-md items-center overflow-hidden rounded-sm border border-field-border-default bg-field-surface text-field-icon transition-colors focus-within:border-field-border-active focus-within:text-field-content data-[has-value=true]:text-field-content",
+            "versi-field-control field-keyboard-focus-ring flex w-full min-w-0 min-h-control-md items-center overflow-hidden rounded-sm border border-field-border-default bg-field-surface text-field-icon transition-colors focus-within:text-field-content data-[has-value=true]:text-field-content",
             {
               [FIELD_ERROR_CLASS]: hasError,
               [FIELD_DISABLED_CLASS]: disabled,

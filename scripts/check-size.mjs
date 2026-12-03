@@ -19,11 +19,11 @@ const budgets = {
   // Optional assets are never loaded through the existing root/core entries.
   "illustrations/*.js": { bytes: 1_800_000, gzipBytes: 650_000 },
   // Includes functional defaults, chart labels and the opt-in SVG contract.
-  "styles.css": { bytes: 150_000, gzipBytes: 27_000 },
+  "styles.css": { bytes: 152_000, gzipBytes: 27_000 },
   // Includes seven custom identities and eleven generic accent variants / four modes.
-  // Reallocate 10 KB to the universal policy in styles.css: combined CSS budget
+  // Reallocate 12 KB to the universal policy and active field borders: combined CSS budget
   // remains 390 KB, while removing obsolete tenant HC rules reduces total CSS.
-  "themes.css": { bytes: 240_000, gzipBytes: 23_000 },
+  "themes.css": { bytes: 238_000, gzipBytes: 23_000 },
 };
 
 const report = Object.entries(budgets).map(([fileName, budget]) => {

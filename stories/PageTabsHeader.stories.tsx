@@ -64,6 +64,19 @@ export const Small: Story = {
   args: { size: "small" },
 };
 
+export const Notifications: Story = {
+  ...Default,
+  name: "Notificações",
+  args: {
+    activeTab: "history",
+    tabs: [
+      { id: "overview", label: "Visão geral" },
+      { id: "history", label: "Histórico", notification: 3 },
+      { id: "unavailable", label: "Indisponível", disabled: true },
+    ],
+  },
+};
+
 export const KeyboardNavigation: Story = {
   ...Default,
   name: "Teclado e abas desabilitadas",

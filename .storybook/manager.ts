@@ -30,7 +30,7 @@ const labels: Record<string, string> = {
   Utilities: "Utilitários",
   Patterns: "Padrões de uso",
   Themes: "Temas",
-  Clients: "Clientes",
+  Clients: "Temas Customizados",
   BrandAccents: "Acentos de marca",
   Comparison: "Comparação",
   Guidelines: "Orientações",
@@ -51,7 +51,13 @@ const labels: Record<string, string> = {
 };
 
 addons.setConfig({
-  sidebar: { renderLabel: (item) => labels[item.name] ?? item.name },
+  sidebar: {
+    renderLabel: (item) => labels[item.name] ?? item.name,
+    filters: {
+      themeNavigation: (item) => !/^Themes\/(?:BrandAccents|Comparison)(?:\/|$)/.test(item.title),
+      laboratoryNavigation: (item) => !/^Laboratory\/(?:Legibility|Secondary)(?:\/|$)/.test(item.title),
+    },
+  },
   theme: create(
     {
       ...themes.light,

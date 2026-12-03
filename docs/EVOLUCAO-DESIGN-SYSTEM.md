@@ -1,5 +1,25 @@
 # Evolução do Design System
 
+## 2026-12-03 — preparação da 0.8.1
+
+Consolidados os ajustes aprovados de ilustrações, temas em HC claro, gráficos, foco dos campos e notificações, junto da limpeza técnica já preparada. Manifestos e piloto atualizados para 0.8.1; changelog e [roteiro de release](releases/0.8.1.md) incluídos. Auditoria identificou novos alertas transitivos de cross-spawn, glob, minimatch e ws: aplicadas correções nas linhas atuais, com quatro escopos sem alertas. As regressões novas entram no workflow de publicação; referências históricas preservam as diferenças aprovadas. Sem commit, push, tag ou publicação pelo agente.
+
+## 2026-12-03 — notificações nas abas
+
+O contador de PageTabsHeader usa o vermelho vivo `danger-6` (`#D80813`) no tema claro comum. Escuro e alto contraste mantêm o par semântico de feedback anterior, sem alterar os demais componentes de erro/alerta. Demonstração “Notificações” adicionada ao Storybook. Sem alteração de versão ou publicação.
+
+## 2026-12-03 — borda ativa dos campos
+
+Campos em foco exibem borda de 2 px, preta no claro e branca no escuro, por mouse ou teclado. O token semântico `field-border-focus` é independente das paletas de marca e do contorno de navegação por teclado. Inputs, textarea, seleções, telefone, data, OTP e filtro de tabela compartilham o comportamento; erro e desabilitado mantêm prioridade e os placeholders aprovados são preservados. Padding compensa a borda nos campos compostos, evitando deslocamento. O Storybook inclui “Ativo (foco)” em InputStandalone. Sem alteração de versão ou publicação.
+
+## 2026-12-03 — ajustes visuais aprovados no portal
+
+Incorporados os novos desenhos de cofrinho e contribuição eventual, papéis de papel/confirmacão/roupa/notas, separação dos neutros em HC claro e identidades default, Azul 1 e custom2170 nesse modo. A API de gráficos ganha uma opção compatível para linhas distintas de custom2178 nos modos comuns, com catálogo estável e contraste composto. Storybook, inventário de geometria e regressões acompanham a mudança. Versão 0.8.0 e alterações existentes preservadas; portal somente em leitura, sem commit ou publicação. Arquivos, APIs e remoção futura dos overrides em [illustrations/PORTAL-VISUALS.md](illustrations/PORTAL-VISUALS.md).
+
+## 2026-11-12 — limpeza técnica sem mudança de API
+
+Removidos 19 módulos internos de reexportação sem referências, preservando os aliases públicos e o index de DatePicker usado por testes. Consolidada a aplicação de `use client` e seus source maps no build, unificada a resolução do npm no teste de consumidores de bandeiras e centralizadas as opções do Vitest. O scratch `.local` deixa de interferir no lint e no watcher; a configuração Playwright de reconciliação passa a integrar o typecheck. Versão e dependências preservadas. Auditoria e comparação dos arquivos distribuídos em [technical-cleanup/README.md](technical-cleanup/README.md).
+
 ## 2026-11-12 — preparação da 0.8.0: temas, gráficos e ilustrações
 
 Reconciliados os 18 temas com os ajustes finais do portal e adicionados 29 componentes SVG opcionais, com imports individuais e tematização semântica. Paletas circulares são centralizadas com suavização única de 22% nos modos comuns. A política universal de escuro + alto contraste substitui as paletas anteriores desse modo, com ações amarelas, foreground preto, status próprios e gráficos vivos. Os outros três modos foram protegidos por regressão de tokens e SVGs em 54 contextos.
