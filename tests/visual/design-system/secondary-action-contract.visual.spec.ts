@@ -1,14 +1,15 @@
-﻿import {writeFileSync} from 'node:fs';
+import { createRequire } from "node:module";
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {DESIGN_SYSTEM_THEMES} from '../../../src/theme-presets';
 import {contrastRatio} from '../../helpers/contrast';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
+const requirePackage = createRequire(import.meta.url);
 
-test('outline primária: seleção coerente em HC e modos comuns preservados',async({page})=>{
+test('outline primária: seleção coerente em HC e modos comuns preservados',async({page},info)=>{
  const compiled='../../../dist/core.js';
- const {Button}=await import(compiled) as typeof import('../../../src/core');
+ const {Button}=requirePackage(compiled) as typeof import('../../../src/core');
  const icon=()=>createElement('svg',{fill:'currentColor'},createElement('path',{d:'M0 0h1v1H0z'}));
  const markup=renderToStaticMarkup(createElement(Button,{variant:'outline',color:'primary',leadIcon:icon},'Outline'));
  await page.setContent('<html><head></head><body>'+markup+'</body></html>');
@@ -25,9 +26,9 @@ test('outline primária: seleção coerente em HC e modos comuns preservados',as
   if(mode.startsWith('high'))expect(ratio,`${theme}/${mode}`).toBeGreaterThanOrEqual(mode==='high-dark'?7:4.5);
   results.push({theme,mode,...pair,ratio});
  }
- writeFileSync('docs/high-contrast-dark/primary-outline-contrast.json',JSON.stringify(results,null,2)+'\n');
+ await info.attach('primary-outline-contrast',{body:JSON.stringify(results,null,2),contentType:'application/json'});
 });
-test('ações secundárias: pares semânticos nos quatro modos e 18 temas',async({page})=>{
+test('ações secundárias: pares semânticos nos quatro modos e 18 temas',async({page},info)=>{
  await page.setContent('<html><head></head><body><button><svg></svg>Ação</button></body></html>');
  await page.addStyleTag({content:readFileSync('dist/styles.css','utf8')+readFileSync('dist/themes.css','utf8')+'button{background:rgb(var(--action-secondary-background));color:rgb(var(--action-secondary-content))}svg{color:inherit}'});
  const results=[];
@@ -38,6 +39,6 @@ test('ações secundárias: pares semânticos nos quatro modos e 18 temas',async
  expect(pair.icon).toBe(pair.fg);if(mode==='high-dark'){expect(pair.fg).toBe('rgb(0, 0, 0)');expect(pair.bg).toBe('rgb(255, 223, 0)');}
  results.push({theme,mode,...pair,ratio:contrastRatio(pair.bg,pair.fg),legacyRatio:contrastRatio(pair.legacy,pair.fg)});
  }
- writeFileSync('docs/high-contrast-dark/secondary-action-contrast.json',JSON.stringify(results,null,2)+'\n');
+ await info.attach('secondary-action-contrast',{body:JSON.stringify(results,null,2),contentType:'application/json'});
 });
 

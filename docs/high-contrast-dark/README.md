@@ -89,3 +89,23 @@ No portal atual, `src/styles/globals.css` aplica branco somente no escuro comum 
 - O Storybook oferece `Laboratory/High contrast dark/Universal`. Capturas locais ficam em `test-results/high-contrast-dark/`.
 
 Validações concluídas: 222 testes unitários; regressão de 54 contextos sem diferenças; política de precedência e SVGs; 72 pares secundários com estados; seis contratos históricos de navegador aprovados (dois skips móveis existentes); laboratório de componentes reais aprovado. Build, tipos, lint, geração de tokens, tamanho, bundles e estrutura de pacote aprovados. A revisão visual usa Chromium e amostras de componentes/ilustrações, sem homologação de todas as telas do portal, todos os tamanhos/dispositivos ou todos os pares de sobreposição possíveis. Não houve auditoria completa com leitores de tela, todos os fluxos de teclado, zoom/reflow ou demais critérios WCAG. **Estes testes e metas de paleta não constituem certificação AAA completa.**
+
+
+## Reconciliação da 0.8.2
+
+`other-modes-baseline.json` permanece como referência histórica. Todos os seus
+54 pares de hashes foram reproduzidos usando o tarball preservado da 0.8.0.
+As diferenças aprovadas na 0.8.1 ficam em `approved-0.8.1-differences.json`:
+valores anteriores/novos de cada token alterado, hashes anteriores/novos dos
+SVGs e lista dos desenhos afetados por contexto. Os tokens mudam somente em
+Azul 1/custom2170 no HC claro. Nos modos comuns, mudam apenas os cinco desenhos
+aprovados: contribuição eventual, confirmação, senha, cofrinho e Pix recorrente.
+HC claro também recebe os neutros e as roupas do banner aprovados.
+
+A 0.8.2 corrige o conteúdo dos detalhes de marca sobre superfícies suaves para
+os tons escuros dos próprios acentos em Azul 1/custom2170 HC claro. Os tokens
+de foreground das ilustrações são independentes e permanecem preservados.
+A auditoria HC escura reconhece os três elementos de tinta sobre o papel branco
+da senha e as quatro notas Pix neutras, sem remover os demais contratos de cor,
+contraste e política universal. Os relatórios de ações são anexos do Playwright;
+os testes não reescrevem os documentos históricos durante execuções paralelas.

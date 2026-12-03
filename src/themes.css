@@ -4651,9 +4651,9 @@ html[data-color-scheme="light"][data-contrast="high"]:is(.azul1, [data-ds-theme=
     --brand-accent-1-soft: 232,245,240;
     --brand-accent-2-soft: 241,237,255;
     --brand-accent-3-soft: 245,237,255;
-    --brand-accent-1-content: 255,255,255;
-    --brand-accent-2-content: 255,255,255;
-    --brand-accent-3-content: 255,255,255;
+    --brand-accent-1-content: 0,96,76;
+    --brand-accent-2-content: 73,57,150;
+    --brand-accent-3-content: 92,62,148;
     --brand-accent-1-border: var(--brand-accent-1);
     --brand-accent-2-border: var(--brand-accent-2);
     --brand-accent-3-border: var(--brand-accent-3);
@@ -4702,9 +4702,9 @@ html[data-color-scheme="light"][data-contrast="high"]:is(.custom2170, [data-ds-t
     --brand-accent-1-soft: 243,246,237;
     --brand-accent-2-soft: 252,239,241;
     --brand-accent-3-soft: 253,241,229;
-    --brand-accent-1-content: 255,255,255;
-    --brand-accent-2-content: 255,255,255;
-    --brand-accent-3-content: 255,255,255;
+    --brand-accent-1-content: 65,82,33;
+    --brand-accent-2-content: 132,43,62;
+    --brand-accent-3-content: 133,67,8;
     --brand-accent-1-border: var(--brand-accent-1);
     --brand-accent-2-border: var(--brand-accent-2);
     --brand-accent-3-border: var(--brand-accent-3);
