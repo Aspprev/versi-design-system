@@ -11,7 +11,7 @@ export default function IllustrationPixRecorrenteImg(props: React.SVGProps<SVGSV
       {...props}
       className={["portal-illustration", props.className].filter(Boolean).join(" ")}
     >
-      <path data-brand-accent="2" data-brand-accent-tone="soft"
+      <path data-illustration-role="background"
         d="M46.89 117.694s-6.332.873-10.692-5.465c-2.696-3.926-8.98-10.757-12.248-9.159l-6.338 8.399a28.71 28.71 0 018.91 8.648c3.315 5.382 12.682 8.53 12.682 8.53l7.686-10.953z"
         fill="#F4F7F8"
       />
@@ -93,7 +93,7 @@ export default function IllustrationPixRecorrenteImg(props: React.SVGProps<SVGSV
         d="M35.86 192.823l.796 1.948-1.735.713-.784-1.895a8.901 8.901 0 01-4.9.386l.083-2.512a7.64 7.64 0 003.885-.155l-1.188-2.904c-2.127.326-4.55.564-5.572-1.925-.754-1.841-.065-3.974 2.554-5.417l-.79-1.931 1.735-.718.784 1.9a8.516 8.516 0 013.968-.392v2.501a7.729 7.729 0 00-3.036.184l1.218 2.97c2.115-.338 4.502-.594 5.512 1.889.743 1.794.066 3.903-2.53 5.358zm-4.9-6.979l-1.016-2.471c-.838.594-.992 1.247-.76 1.817.23.57.908.725 1.775.654zm4.716 2.97c-.25-.594-.891-.731-1.747-.684l.986 2.376c.79-.546.986-1.14.76-1.698v.006z"
         fill="#C9CED4"
       />
-      <path data-brand-accent="3" data-illustration-high-dark-accent="2" data-brand-accent-tone="soft"
+      <path data-illustration-role="background"
         d="M92.147 17.783s-6.492 3.445-13.703-1.68c-4.467-3.173-13.953-8.067-16.852-5.044l-3.564 11.577s7.187 1.265 13.02 5.827c5.738 4.49 17.12 4.158 17.12 4.158l3.98-14.838z"
         fill="#F4F7F8"
       />
@@ -111,7 +111,7 @@ export default function IllustrationPixRecorrenteImg(props: React.SVGProps<SVGSV
         fill="#fff"
         opacity={0.5}
       />
-      <path data-brand-accent="2" data-brand-accent-tone="soft"
+      <path data-illustration-role="background"
         d="M187.853 62.624s-.529 7.33-8.708 10.692c-5.061 2.091-14.256 7.52-13.235 11.583l7.93 9.148s4.889-5.412 11.88-7.924c6.849-2.471 12.64-12.272 12.64-12.272l-10.507-11.227z"
         fill="#F4F7F8"
       />
@@ -129,7 +129,7 @@ export default function IllustrationPixRecorrenteImg(props: React.SVGProps<SVGSV
         fill="#fff"
         opacity={0.5}
       />
-      <path data-brand-accent="3" data-illustration-high-dark-accent="2" data-brand-accent-tone="soft"
+      <path data-illustration-role="background"
         d="M270.187 33.144s-6.326.873-10.692-5.465c-2.697-3.926-8.981-10.757-12.248-9.16l-6.332 8.406a28.72 28.72 0 018.91 8.648c3.314 5.382 12.723 8.53 12.723 8.53l7.639-10.96z"
         fill="#F4F7F8"
       />

@@ -78,7 +78,7 @@ function FilterView({
                   value={control.value ?? ""}
                   placeholder={control.placeholder ?? "Buscar"}
                   onChange={(event) => handleControlChange(control, event)}
-                  className="field-keyboard-focus-ring h-10 rounded border border-field-border-default bg-field-surface px-3 text-sm text-field-content outline-none placeholder:text-field-placeholder focus:border-field-border-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                  className="versi-field-control versi-field-padded field-keyboard-focus-ring h-10 rounded border border-field-border-default bg-field-surface px-3 text-sm text-field-content outline-none placeholder:text-field-placeholder focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
               ) : (
                 <div className="flex flex-col gap-1">

@@ -1,5 +1,8 @@
 # Cores de ilustrações
 
+Os [ajustes aprovados do portal de dezembro de 2026](PORTAL-VISUALS.md) atualizam
+as regras de HC claro descritas abaixo e documentam as imagens e a API de linhas.
+
 Contrato aditivo para SVG inline, distribuído em `@aspprev/versi-ds/styles.css`. Não altera automaticamente componentes, imagens externas, logos, fotografias ou cores narrativas. A implementação do portal foi usada como referência, sem editar o projeto consumidor. Nenhuma versão npm foi publicada nesta tarefa.
 
 ## Integração
@@ -51,7 +54,7 @@ Nos modos comuns, a classe de compatibilidade mantém os papéis do portal: fund
 
 As referências `brand-accent-1/2/3` mantêm seus valores. Cada acento sólido tem um primeiro plano preto ou branco calculado para leitura; a variante suave usa conteúdo neutro sobre a mistura com a superfície. Quem sobrescrever as referências de marca no consumidor deve conferir e, se necessário, sobrescrever também `--illustration-brand-accent-{n}-content`. O mesmo cuidado vale para `--illustration-primary-content` ao mudar a primária localmente.
 
-No alto contraste claro, os três acentos decorativos são ignorados. Os fundos sólidos usam ação primária/conteúdo primário de ação; os suaves usam superfície muted/conteúdo neutro e contorno. Tinta, detalhes e contornos usam conteúdo primário.
+No alto contraste claro, ink usa `#191C1F` e detail/muted/outline usam `#647480`, preservando camadas adjacentes. Default usa destaque azul `#0F62C1`, fundo `#EBF0FF` e apoios dos gráficos 3/4/5, com misturas suaves de 15% sobre branco. Azul 1 e custom2170 usam suas primárias e apoios aprovados. Os demais temas mantêm ação primária como apoio. Roupas marcadas no banner recebem misturas próprias somente neste modo.
 
 Na combinação exata escuro + alto contraste, vale a [política universal](../high-contrast-dark/README.md): principal e apoio 1 amarelos, apoio 2 verde, apoio 3 lilás, ink preto e variantes suaves próprias. Conteúdo sobre sólidos é preto; sobre apoios suaves é branco. Os quatro tokens canônicos *-content continuam em canais RGB e os locais da ilustração continuam em cores CSS completas. O banner possui papéis específicos; nenhum painel é adicionado aos SVGs. Os demais modos não mudam.
 

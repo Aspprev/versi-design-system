@@ -14,8 +14,8 @@
   {
     "file": "contribuicao-adicional-img.tsx",
     "exported": "IllustrationContribuicaoAdicionalImg",
-    "geometryHash": "0a3dfa4b8be3270bc8cd870ef8c38f3f8c80d1d728aa52a530e25b079d44d0e3",
-    "paths": 139
+    "geometryHash": "77faaa34023920fad4ed4557e08891734f11c2438649359a9bdb0af8fa7701f3",
+    "paths": 946
   },
   {
     "file": "documentos-emprestimo-img.tsx",
@@ -110,8 +110,8 @@
   {
     "file": "piggy-bank.tsx",
     "exported": "IllustrationPiggyBank",
-    "geometryHash": "3b894d12bd522669391da16cf830edbba14ec867cffc0d4a2d1cca9b263c96bd",
-    "paths": 105
+    "geometryHash": "0e0dadae309ed167309903c57f0a0a383b56398a30977e799fcb66ddfea09358",
+    "paths": 268
   },
   {
     "file": "pix-recorrente-img.tsx",

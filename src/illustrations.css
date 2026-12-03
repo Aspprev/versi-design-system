@@ -54,14 +54,17 @@ html[data-color-scheme="dark"]:not([data-contrast="high"]) :is(.versi-illustrati
 /* Numbered groups share a background/foreground pair with their children.
    Existing data-brand-accent attributes on individual shapes still work. */
 :is(.versi-illustration, .portal-illustration) [data-brand-accent="1"] {
+  --illustration-light-hc-support: var(--illustration-light-hc-support-1);
   --illustration-support: rgb(var(--brand-accent-1, var(--primary-1)));
   --illustration-support-content: rgb(var(--illustration-brand-accent-1-content));
 }
 :is(.versi-illustration, .portal-illustration) [data-brand-accent="2"] {
+  --illustration-light-hc-support: var(--illustration-light-hc-support-2);
   --illustration-support: rgb(var(--brand-accent-2, var(--primary-1)));
   --illustration-support-content: rgb(var(--illustration-brand-accent-2-content));
 }
 :is(.versi-illustration, .portal-illustration) [data-brand-accent="3"] {
+  --illustration-light-hc-support: var(--illustration-light-hc-support-3);
   --illustration-support: rgb(var(--brand-accent-3, var(--primary-1)));
   --illustration-support-content: rgb(var(--illustration-brand-accent-3-content));
 }
@@ -140,3 +143,29 @@ html[data-contrast="high"] :is(.versi-illustration, .portal-illustration) [data-
 :is(.versi-illustration, .portal-illustration) [data-illustration-role="on-success"] { fill: var(--illustration-on-success); }
 :is(.versi-illustration, .portal-illustration) [data-illustration-role="on-error"] { fill: var(--illustration-on-error); }
 :is(.versi-illustration, .portal-illustration) [data-illustration-role="on-warning"] { fill: var(--illustration-on-warning); }
+
+/* Paper is a narrative white surface, independent of the page scheme. */
+:is(.versi-illustration, .portal-illustration) [data-illustration-role="paper"] { fill: #fff; }
+:is(.versi-illustration, .portal-illustration) [data-illustration-role="on-paper"] { fill: #191c1f; }
+:is(.versi-illustration, .portal-illustration) [data-illustration-role="paper-accent"] { fill: var(--illustration-paper-accent, #0f62c1); }
+:is(.versi-illustration, .portal-illustration) [data-illustration-role="confirmation"] { fill: #42be65; }
+html[data-contrast="high"] :is(.versi-illustration, .portal-illustration) [data-illustration-role="confirmation"] { fill: var(--illustration-success); }
+
+html[data-color-scheme="light"][data-contrast="high"] :is(.versi-illustration, .portal-illustration) {
+  --illustration-ink: #191c1f;
+  --illustration-detail: #647480;
+  --illustration-muted: #647480;
+  --illustration-outline: #647480;
+  --illustration-accent: var(--illustration-light-hc-accent, rgb(var(--action-primary-background)));
+  --illustration-accent-soft: var(--illustration-light-hc-soft, rgb(var(--surface-muted)));
+}
+
+/* Identity variables inherit from either a class or data-ds-theme on html,
+   body, or a scoped theme container. The default values also cover :root. */
+html[data-color-scheme="light"][data-contrast="high"] :is(.versi-illustration, .portal-illustration) [data-brand-accent] {
+  --illustration-support: var(--illustration-light-hc-support, var(--illustration-accent));
+  --illustration-support-soft: color-mix(in srgb, var(--illustration-support) var(--illustration-light-hc-soft-weight, 15%), white);
+}
+html[data-color-scheme="light"][data-contrast="high"] .portal-banner [data-illustration-role="garment"] { fill: color-mix(in srgb, var(--illustration-support) 20%, white); }
+html[data-color-scheme="light"][data-contrast="high"] .portal-banner [data-illustration-role="garment"][data-brand-accent="2"] { fill: color-mix(in srgb, var(--illustration-support) 35%, white); }
+html[data-color-scheme="light"][data-contrast="high"] .portal-banner [data-illustration-role="garment"][data-brand-accent="3"] { fill: color-mix(in srgb, var(--illustration-support) 15%, white); }

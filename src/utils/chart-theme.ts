@@ -1,3 +1,14 @@
+import { resolveChartBrandPalette } from "./chart-brand-palette";
+
+export type ChartSeriesRecordOptions = {
+  /** Opt into the client-specific line policy; other uses retain their palette. */
+  kind?: "line";
+  /** Full category catalog, including temporarily filtered periods (numeric IDs). */
+  categories?: readonly number[];
+  /** Final rendered line opacity. Prefer opaque strokes. */
+  opacity?: number;
+};
+
 const SERIES_FALLBACKS = [
   "#0f62c1",
   "#16d39a",
@@ -68,7 +79,17 @@ export const getChartTheme = () => ({
 export const getChartSeriesRecord = (
   backendColors?: Record<number, string>,
   count = 5,
+  options: ChartSeriesRecordOptions = {},
 ): Record<number, string> => {
+  const basf = options.kind === "line" && typeof document !== "undefined" && [document.body, document.documentElement].some(node => node?.matches('.custom2178, [data-ds-theme="custom2178"]'));
+  const highContrast = typeof document !== "undefined" && document.documentElement.dataset.contrast === "high";
+  if (options.kind === "line" && basf && !highContrast) {
+    const theme = getChartTheme();
+    const categories = options.categories ?? Array.from({ length: count }, (_, i) => i + 1);
+    const keys = categories.map(String);
+    const colors = resolveChartBrandPalette({ ...theme, series: theme.donutSeries, brandSeries: [] }, { categories: keys }, keys, { opacity: options.opacity });
+    return Object.fromEntries(categories.map((key, i) => [key, colors[i]]));
+  }
   const { series } = getChartTheme();
   const fallbackColors = Object.fromEntries(
     Array.from({ length: count }, (_, index) => [index + 1, series[index]]),

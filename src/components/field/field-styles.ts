@@ -5,13 +5,13 @@ export const FIELD_LABEL_CLASS =
   "field-label-slot px-0.5 text-md tracking-wide text-field-content";
 
 export const FIELD_CONTROL_CLASS =
-  "field-control-slot field-keyboard-focus-ring relative mt-4xs mb-[4px] flex min-h-control-md w-full min-w-0 items-center gap-3 rounded-sm border border-field-border-default bg-field-surface px-[var(--field-padding-x,var(--spacing-xs))] [&.border-2]:px-[calc(var(--field-padding-x,var(--spacing-xs))-1px)] text-field-icon transition-colors focus-within:border-field-border-active focus-within:text-field-content data-[has-value=true]:text-field-content";
+  "versi-field-control versi-field-padded field-control-slot field-keyboard-focus-ring relative mt-4xs mb-[4px] flex min-h-control-md w-full min-w-0 items-center gap-3 rounded-sm border border-field-border-default bg-field-surface px-[var(--field-padding-x,var(--spacing-xs))] [&.border-2]:px-[calc(var(--field-padding-x,var(--spacing-xs))-1px)] text-field-icon transition-colors focus-within:text-field-content data-[has-value=true]:text-field-content";
 
 export const FIELD_DISABLED_CLASS =
-  "cursor-not-allowed border-field-border-default bg-field-surface-disabled text-field-placeholder-disabled data-[has-value=true]:text-field-content-disabled focus-within:border-field-border-default";
+  "versi-field-disabled cursor-not-allowed border-field-border-default bg-field-surface-disabled text-field-placeholder-disabled data-[has-value=true]:text-field-content-disabled focus-within:border-field-border-default";
 
 export const FIELD_ERROR_CLASS =
-  "border-2 border-field-border-error text-field-assistive-error focus-within:border-field-border-error";
+  "versi-field-invalid border-2 border-field-border-error text-field-assistive-error focus-within:border-field-border-error";
 
 export const FIELD_MESSAGE_CLASS =
   "field-message-slot min-w-0 whitespace-normal break-words text-xs font-semibold tracking-wide text-field-assistive-error";

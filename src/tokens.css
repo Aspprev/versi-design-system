@@ -277,6 +277,7 @@
     --action-success-background-active: 0, 70, 34;
     --action-success-content: 255, 255, 255;
     --button-primary-flat-content: 255, 255, 255;
+    --field-border-focus: 0, 0, 0;
   }
 
   .azul1 {
@@ -1848,5 +1849,9 @@ html[data-color-scheme="dark"][data-contrast="high"] :is(body, [data-ds-theme], 
     --switch-knob-icon-on: 110, 231, 160 !important;
     --switch-knob-icon-off: 255, 179, 189 !important;
     --switch-knob-theme-icon-off: 255, 230, 128 !important;
+  }
+
+  html[data-color-scheme="dark"] {
+    --field-border-focus: 255, 255, 255;
   }
 }

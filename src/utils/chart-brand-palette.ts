@@ -20,7 +20,11 @@ const luminance = (color: string) => channels(color).reduce((sum, c, i) => {
 const ratio = (a: string, b: string) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
 
 /** Shared brand ordering for line and donut; existing default palettes remain separate. */
-export function resolveChartBrandPalette(theme: Theme, catalog: ChartBrandPalette, keys: readonly string[]) {
+export function resolveChartBrandPalette(theme: Theme, catalog: ChartBrandPalette, keys: readonly string[], options: { opacity?: number } = {}) {
+  const opacity = options.opacity ?? 1;
+  if (!(opacity > 0 && opacity <= 1)) throw new Error("Chart palette: opacity must be greater than zero and at most one.");
+  const rendered = (color: string) => `rgb(${channels(color).map((value, i) => value * opacity + channels(theme.surface)[i] * (1 - opacity)).join(", ")})`;
+  const lineRatio = (color: string) => ratio(rendered(color), theme.surface);
   if (new Set(catalog.categories).size !== catalog.categories.length) throw new Error("Chart brand palette: category keys must be unique.");
   const roles: Record<ChartSeriesRole, string> = {
     primary: theme.series[0], "accent-1": theme.brandSeries[0], "accent-2": theme.brandSeries[1],
@@ -36,7 +40,7 @@ export function resolveChartBrandPalette(theme: Theme, catalog: ChartBrandPalett
     // Project optional data candidates, leaving public reference tokens intact.
     let projected = color;
     const toward = luminance(theme.surface) < .25 ? 255 : 0;
-    for (let step = 1; step <= 16 && ratio(projected, theme.surface) < 3; step++) {
+    for (let step = 1; step <= (options.opacity === undefined ? 16 : 20) && lineRatio(projected) < 3; step++) {
       projected = `rgb(${channels(color).map(value => Math.round(value * (1 - step * .05) + toward * step * .05)).join(", ")})`;
     }
     if (seen.has(signature(projected)) || tooClose(projected)) continue;
@@ -50,7 +54,7 @@ export function resolveChartBrandPalette(theme: Theme, catalog: ChartBrandPalett
       const a = .65 * Math.min(l / 100, 1 - l / 100);
       return `rgb(${[0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }).join(", ")})`;
     };
-    while (ratio(color(), theme.surface) < 3 && l > 15 && l < 85) l += luminance(theme.surface) < .25 ? 1 : -1;
+    while (lineRatio(color()) < 3 && l > (options.opacity === undefined ? 15 : 0) && l < (options.opacity === undefined ? 85 : 100)) l += luminance(theme.surface) < .25 ? 1 : -1;
     return color();
   };
   const assigned = new Map<string, string>(); let next = 0;

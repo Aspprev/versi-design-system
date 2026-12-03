@@ -9,6 +9,7 @@ import { contrastRatio } from "../../helpers/contrast";
 const css = readFileSync("dist/styles.css", "utf8") + readFileSync("dist/themes.css", "utf8");
 const original = JSON.parse(readFileSync("docs/reconciliation/original-chart-palettes.json", "utf8")) as Record<string, Record<string, string>>;
 const approved = JSON.parse(readFileSync("docs/reconciliation/approved-overrides.json", "utf8")).overrides as Record<string, Record<string, Record<string, string>>>;
+const portalApproved = JSON.parse(readFileSync("docs/illustrations/portal-approved-overrides.json", "utf8")).overrides as Record<string, Record<string, Record<string, string>>>;
 const modes = ["light", "dark", "high-light", "high-dark"];
 const normalize = (value: string) => value.replace(/\s/g, "");
 const highDark = JSON.parse(readFileSync("docs/high-contrast-dark/policy.json", "utf8")).tokens as Record<string, string>;
@@ -49,9 +50,9 @@ for (const theme of DESIGN_SYSTEM_THEMES) test(`${theme}: quatro modos, classe/a
     const old = original[`${theme}/${mode}`];
     for (let i=1;i<=12;i++) {
       const series = `--chart-${i}`, donut = `--chart-donut-${i}`;
-      const expectedSeries = mode === "high-dark" ? highDark[series] : theme === "custom2178" ? approved[theme][mode][series] : old[series];
+      const expectedSeries = portalApproved[theme]?.[mode]?.[series] ?? (mode === "high-dark" ? highDark[series] : theme === "custom2178" ? approved[theme][mode][series] : old[series]);
       expect(normalize(values[series]), `${context}/${series}`).toBe(normalize(expectedSeries));
-      const expectedDonut = (mode === "high-dark" ? highDark[donut] : undefined) ?? approved[theme]?.[mode]?.[donut] ?? old[donut];
+      const expectedDonut = portalApproved[theme]?.[mode]?.[donut] ?? (mode === "high-dark" ? highDark[donut] : undefined) ?? approved[theme]?.[mode]?.[donut] ?? old[donut];
       expect(normalize(values[donut]), `${context}/${donut}`).toBe(normalize(expectedDonut));
       if (theme !== "custom2178" && !mode.startsWith("high")) expect(normalize(values[donut])).toBe(old[donut].split(",").map(Number).map(c => Math.round(c*.78+255*.22)).join(","));
       if (mode.startsWith("high")) expect(contrastRatio(values[donut], values["--surface-card-semantic"]), `${context}/${donut}`).toBeGreaterThanOrEqual(3);
@@ -79,7 +80,7 @@ test("assets: cores fixas, pares dos checkbox e troca dinâmica nos 72 contextos
       return {
         fixed:[...document.querySelectorAll('.asset-0 circle, .asset-1 [fill="#80868E"], .asset-2 [fill="#A8ADB4"], .asset-3 [fill="#80868E"], .asset-5 [fill="#EAB308"], .asset-6 [fill="#A16207"], .asset-7 [fill="#42be65"], .asset-7 [fill="#D80813"]')].map(el=>({actual:fill(el),original:el.getAttribute('fill')})),
         checks:[...document.querySelectorAll('.asset-4 g[data-brand-accent="1"]')].map(g=>({bg:fill(g.querySelector('[data-illustration-role="support"]')!),fg:fill(g.querySelector('[data-illustration-role="on-support"]')!)})),
-        shirts:[...document.querySelectorAll('.asset-8 path[data-brand-accent]')].map(el=>{const probe=document.createElement('span');probe.style.color=getComputedStyle(el).getPropertyValue('--illustration-support').trim();document.body.append(probe);const expected=getComputedStyle(probe).color;probe.remove();return {actual:fill(el),expected};}),
+        shirts:[...document.querySelectorAll('.asset-8 path[fill="var(--illustration-accent)"]')].map(el=>{const probe=document.createElement('span');probe.style.color=getComputedStyle(el).getPropertyValue('--illustration-accent').trim();document.body.append(probe);const expected=getComputedStyle(probe).color;probe.remove();return {actual:fill(el),expected};}),
       };
     },{theme,mode});
     expect(result.fixed.length).toBeGreaterThan(20);
@@ -91,7 +92,7 @@ test("assets: cores fixas, pares dos checkbox e troca dinâmica nos 72 contextos
     }
     expect(result.checks).toHaveLength(4);
     for(const pair of result.checks) expect(contrastRatio(pair.bg,pair.fg),`${theme}/${mode}/check`).toBeGreaterThanOrEqual(4.5);
-    expect(result.shirts).toHaveLength(5);
+    expect(result.shirts).toHaveLength(19);
     for(const shirt of result.shirts) expect(shirt.actual.replace(/\s/g,''),`${theme}/${mode}/shirt`).toBe(shirt.expected.replace(/\s/g,''));
     if(theme==='custom2170'||theme==='custom2178') await page.screenshot({path:`test-results/reconciliation/${theme}-assets-${mode}.png`,fullPage:true});
   }

@@ -347,10 +347,10 @@ export default function IllustrationDone(props: React.SVGProps<SVGSVGElement>) {
         d="M163.961 141.15c0 .083-12.946.143-28.914.143-15.967 0-28.918-.06-28.918-.143s12.946-.142 28.918-.142c15.973 0 28.914.088 28.914.142"
       ></path>
       <path
-        fill={props.color}
+        data-illustration-role="confirmation" fill="#42BE65"
         d="M138.373 137.305c6.95 0 12.584-5.634 12.584-12.584s-5.634-12.584-12.584-12.584-12.584 5.634-12.584 12.584 5.634 12.584 12.584 12.584"
       ></path>
-      <path data-illustration-on-primary="true"
+      <path data-illustration-role="on-success"
         fill="#fff"
         d="m130.547 125.03 2.665-2.523 3.679 3.389 7.243-6.816 2.632 2.49-9.913 9.409z"
       ></path>

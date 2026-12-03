@@ -93,7 +93,7 @@ export default function PageTabsHeader({
                   <span>{tab.label}</span>
                   {tab.notification !== undefined &&
                     tab.notification !== null && (
-                      <span className="inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-feedback-danger-strong px-1 text-2xs font-bold text-feedback-danger-on-strong">
+                      <span className="versi-tab-notification inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-feedback-danger-strong px-1 text-2xs font-bold text-feedback-danger-on-strong">
                         {tab.notification}
                       </span>
                     )}

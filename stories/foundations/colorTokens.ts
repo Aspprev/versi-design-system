@@ -48,6 +48,7 @@ export const GROUPS = [
       "--field-placeholder",
       "--field-border-default",
       "--field-border-active",
+      "--field-border-focus",
       "--field-border-error",
       "--field-surface-disabled",
       "--field-content-disabled",

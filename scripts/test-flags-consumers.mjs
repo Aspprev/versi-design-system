@@ -5,7 +5,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
 import { chromium } from "@playwright/test";
+import { resolveNpmCli } from "./resolve-npm-cli.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
+const npmCli = resolveNpmCli();
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "versi-flags-"));
 function run(args, cwd = temp) {
@@ -13,12 +15,12 @@ function run(args, cwd = temp) {
   assert.equal(result.status, 0, `${args.join(" ")}\n${result.error || ""}\n${result.stdout}\n${result.stderr}`);
   return result.stdout;
 }
-const npm = (...args) => run([process.env.npm_execpath, ...args]);
+const npm = (...args) => run([npmCli, ...args]);
 let server;
 let browser;
 try {
   fs.cpSync(path.join(root, "examples/flags-consumer"), temp, { recursive: true });
-  const [packed] = JSON.parse(run([process.env.npm_execpath, "pack", "--ignore-scripts", "--json", "--pack-destination", temp], root));
+  const [packed] = JSON.parse(run([npmCli, "pack", "--ignore-scripts", "--json", "--pack-destination", temp], root));
   fs.writeFileSync(path.join(temp, "package.json"), JSON.stringify({ private: true, type: "module", dependencies: {
     [pkg.name]: `file:./${packed.filename}`, react: pkg.devDependencies.react, "react-dom": pkg.devDependencies["react-dom"],
     ...Object.fromEntries(Object.entries(pkg.peerDependencies).filter(([name]) => pkg.peerDependenciesMeta[name])),

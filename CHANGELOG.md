@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.1 — 2026-12-03 — correções visuais e de foco
+
+- Incorporados os desenhos finais de cofrinho e contribuição eventual, com viewBox/recorte ampliado e IDs únicos compatíveis com SSR/hidratação.
+- Corrigidos o papel branco da recuperação de senha, o selo de confirmação de Finalizado, as roupas do banner em HC claro e as notas neutras do Pix recorrente.
+- Separadas as camadas escuras das ilustrações em HC claro; atualizadas nesse modo as identidades default, Azul 1 e custom2170, preservando os outros modos.
+- Adicionada opção compatível `kind: "line"` a `getChartSeriesRecord`, com catálogo estável e contraste composto para as linhas de custom2178 nos modos comuns.
+- Campos em uso exibem borda de 2 px, preta no claro e branca no escuro, por mouse ou teclado. Estados de erro, desabilitado e placeholders preservados.
+- Notificações nas abas usam vermelho vivo no claro comum, preservando escuro e alto contraste.
+- Incluídas demonstrações e regressões dos ajustes; referências históricas preservadas com diferenças aprovadas documentadas.
+- Incorporada a limpeza técnica já preparada de módulos internos e build, sem remover exports ou aliases públicos.
+- Atualizadas as dependências transitivas de desenvolvimento cross-spawn, glob, minimatch e ws para as correções de segurança exigidas pelo gate de publicação.
+
+Migração do consumidor e remoção dos overrides provisórios: `docs/illustrations/PORTAL-VISUALS.md`. O layout dos cards permanece no portal. Nenhuma alteração do portal faz parte desta release.
+
 ## 0.8.0 — 2026-11-12 — temas, gráficos e ilustrações
 
 - Reconciliados os 18 temas com os ajustes finais do portal, incluindo a identidade laranja/vermelha de custom2178 e a preservação das correções de acessibilidade do DS.

@@ -5,7 +5,7 @@ function IllustrationAssets() {
   return <main style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
     {Object.entries(assets).map(([name, Asset]) => <figure key={name} style={{ margin: 0, color: "rgb(var(--content-primary))", background: "rgb(var(--surface-card-semantic))" }}>
       <Asset aria-label={name} role="img" style={{ width: "100%", height: 260, objectFit: "contain" }} />
-      <figcaption>{name}</figcaption>
+      <figcaption>{name === "IllustrationContribuicaoAdicionalImg" ? "Contribuição eventual" : name}</figcaption>
     </figure>)}
   </main>;
 }

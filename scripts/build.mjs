@@ -6,14 +6,21 @@ import { generateTokenFiles } from "./generate-tokens.mjs";
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distRoot = path.join(packageRoot, "dist");
-const dependencyRoots = [path.join(packageRoot, "node_modules")];
-
 function packageBinary(packageName, fileName) {
-  const root = dependencyRoots.find((candidate) =>
-    fs.existsSync(path.join(candidate, packageName, ...fileName.split("/"))),
-  );
-  if (!root) throw new Error(`Dependência não encontrada: ${packageName}`);
-  return path.join(root, packageName, ...fileName.split("/"));
+  const binary = path.join(packageRoot, "node_modules", packageName, ...fileName.split("/"));
+  if (!fs.existsSync(binary)) throw new Error(`Dependência não encontrada: ${packageName}`);
+  return binary;
+}
+
+// Bundling strips client directives. Keep entrypoints and source maps aligned
+// for both component modules and the optional illustration modules.
+function addClientBoundary(relativeFile) {
+  const file = path.join(distRoot, relativeFile);
+  fs.writeFileSync(file, `"use client";\n${fs.readFileSync(file, "utf8")}`);
+  const mapFile = `${file}.map`;
+  const sourceMap = JSON.parse(fs.readFileSync(mapFile, "utf8"));
+  sourceMap.mappings = `;${sourceMap.mappings}`;
+  fs.writeFileSync(mapFile, JSON.stringify(sourceMap));
 }
 
 function runNode(packageName, fileName, args) {
@@ -103,12 +110,7 @@ const illustrationIndex = fs.readFileSync(path.join(packageRoot, "src/components
 fs.writeFileSync(path.join(distRoot, "illustrations/index.js"), `"use client";\n${illustrationIndex}`);
 fs.writeFileSync(path.join(distRoot, "illustrations/index.d.ts"), illustrationIndex);
 for (const file of illustrationFiles) {
-  const output = path.join(distRoot, "illustrations", file.replace(/\.tsx$/, ".js"));
-  fs.writeFileSync(output, `"use client";\n${fs.readFileSync(output, "utf8")}`);
-  const mapFile = `${output}.map`;
-  const sourceMap = JSON.parse(fs.readFileSync(mapFile, "utf8"));
-  sourceMap.mappings = `;${sourceMap.mappings}`;
-  fs.writeFileSync(mapFile, JSON.stringify(sourceMap));
+  addClientBoundary(path.join("illustrations", file.replace(/\.tsx$/, ".js")));
 }
 
 const tailwind = runNode("tailwindcss", "lib/cli.js", [
@@ -136,12 +138,7 @@ fs.cpSync(flagsSource, path.join(distRoot, "flags"), { recursive: true });
 // Bundling strips source directives. All component entrypoints contain hooks
 // or context and must retain a client boundary for React Server Components.
 for (const entry of ["index", "core", "forms", "charts", "overlays", "documents"]) {
-  const file = path.join(distRoot, `${entry}.js`);
-  fs.writeFileSync(file, `"use client";\n${fs.readFileSync(file, "utf8")}`);
-  const mapFile = `${file}.map`;
-  const sourceMap = JSON.parse(fs.readFileSync(mapFile, "utf8"));
-  sourceMap.mappings = `;${sourceMap.mappings}`;
-  fs.writeFileSync(mapFile, JSON.stringify(sourceMap));
+  addClientBoundary(`${entry}.js`);
 }
 
 const packageJson = JSON.parse(

@@ -150,6 +150,7 @@ module.exports = {
   "field-border-active": "rgba(var(--field-border-active), <alpha-value>)",
   "field-border-default": "rgba(var(--field-border-default), <alpha-value>)",
   "field-border-error": "rgba(var(--field-border-error), <alpha-value>)",
+  "field-border-focus": "rgba(var(--field-border-focus), <alpha-value>)",
   "field-content": "rgba(var(--field-content), <alpha-value>)",
   "field-content-disabled": "rgba(var(--field-content-disabled), <alpha-value>)",
   "field-icon": "rgba(var(--field-icon), <alpha-value>)",

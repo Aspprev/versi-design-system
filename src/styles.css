@@ -359,6 +359,21 @@ html[data-motion="reduce"] *::after {
   }
 }
 
+/* Notification counters use the vivid danger tone in normal light mode.
+   Dark and high-contrast modes retain the existing semantic feedback pair. */
+html[data-color-scheme="light"]:not([data-contrast="high"]) .versi-tab-notification {
+  background-color: rgb(var(--danger-6));
+}
+
+/* The active border also appears for pointer focus. Keep it separate from
+   the keyboard navigation ring and preserve error/disabled surfaces. */
+.versi-field-control:not(:disabled, .versi-field-disabled, .versi-field-invalid):is(:focus-within, [aria-expanded="true"], :has([aria-expanded="true"])) {
+  border-width: 2px;
+  border-color: rgb(var(--field-border-focus));
+}
+.versi-field-padded:not(.versi-field-disabled, .versi-field-invalid):is(:focus-within, [aria-expanded="true"], :has([aria-expanded="true"])) { padding-inline: calc(var(--field-padding-x, var(--spacing-xs)) - 1px); }
+.versi-field-multiline:not(.versi-field-disabled, .versi-field-invalid):focus-within { padding-block: calc(var(--spacing-4xs) - 1px); }
+
 /* Native focus-visible works without a JavaScript provider. Composite fields
    and hidden inputs transfer the indicator to their visible surface. */
 :where(a, button, input, select, textarea, [tabindex]):not(:where(.sr-only, .field-inset-focus-ring, :disabled, [aria-disabled="true"], .field-keyboard-focus-ring .field-value, .radio-option-focus input)):focus-visible,
